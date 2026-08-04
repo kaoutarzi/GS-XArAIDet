@@ -1,0 +1,17 @@
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+xgboost
+datasets
+transformers
+torch
+scipy
+textstat
+shap
+lime
+arabic-reshaper
+python-bidi
+sentencepiece
+accelerate
