@@ -27,7 +27,7 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 # Model identifiers (public pretrained checkpoints)
 # ------------------------------------------------------------------
 ARABERT_MODEL = "aubmindlab/bert-base-arabertv02"
-ARAT5_MODEL = "SLPL/arayuz-base"
+ARAT5_MODEL = "UBC-NLP/AraT5-base"
 MAX_LEN = 256
 
 # ------------------------------------------------------------------
