@@ -1,5 +1,5 @@
 """
-Global explainability for the AraBERT classifier: occlusion-based token
+Global explainability for the AraBERT classifier: Token-based
 and phrase importance.
 """
 
