@@ -1,24 +1,17 @@
-# AraGenAbs-Detect 🔍
+# GS-XArAIDet 🔍
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-red.svg)](https://pytorch.org/)
 [![Status: Under Review](https://img.shields.io/badge/Status-Under%20Review-orange.svg)]()
 
-**Interpretable Detection of AI-Generated Arabic Academic Abstracts**
-
-A machine learning framework that detects AI-generated Arabic academic abstracts by combining handcrafted stylometric/readability features, classical ML baselines, fine-tuned transformer classifiers, and multi-level global explainability (LIME, SHAP, occlusion-based importance, and an interpretable surrogate model).
-
-> **Anonymous Repository**: This repository has been prepared for anonymous peer review. All author-identifying information has been removed. Please do not attempt to de-anonymize the authors.
-
----
+**Generation Strategy-Aware Explainable Detection of AI-Generated Arabic Abstracts**
 
 ## 🎯 Overview
 
-AraGenAbs-Detect addresses the challenge of distinguishing human-written from AI-generated Arabic academic abstracts. Beyond raw classification accuracy, the framework is built around **explainability**: every model in the pipeline — from simple linear baselines to a fine-tuned transformer — is paired with global explanation techniques so that *why* a text is flagged as AI-generated is as important as *whether* it is.
+This repository contains the implementation of a comprehensive framework for detecting AI-generated Arabic abstracts using both classical machine learning and transformer-based models. The project systematically evaluates detection performance under different text generation strategies, including Polishing, Title-Only, and Title+Content, across multiple large language models (GPT-4, Jais, and Llama).
 
-### Key Innovation
-A three-layer explainability stack: (1) handcrafted Arabic-specific stylometric/readability features analyzed via LIME and SHAP, (2) occlusion-based token/phrase importance directly on the transformer, and (3) an interpretable decision-tree **surrogate model** trained to mimic the transformer's decisions, bridging black-box accuracy with white-box interpretability.
+The repository includes data preprocessing, stylometric feature extraction, model training, evaluation, and explainability analyses using SHAP and LIME. It enables reproducible experiments and provides scripts for training, evaluation, and visualization, facilitating further research on AI-generated text detection in Arabic.
 
 ---
 
@@ -29,8 +22,6 @@ A three-layer explainability stack: (1) handcrafted Arabic-specific stylometric/
 - 🏗️ **Classical + Transformer Pipeline**: Logistic Regression, SVM, Decision Tree baselines alongside fine-tuned AraBERT and AraT5
 - 🔍 **Global Explainability**: LIME, SHAP, TF-IDF word importance, and occlusion-based token/phrase importance
 - 🌳 **Interpretable Surrogate**: A decision tree trained to approximate transformer predictions, with fidelity metrics and exported rules
-- 📊 **Model Comparison & Error Analysis**: Confusion matrices, agreement statistics, and exported misclassified examples
-- 📦 **Modular & Extensible**: Clean, single-responsibility modules that are easy to customize and reuse
 
 ---
 
@@ -52,8 +43,8 @@ A three-layer explainability stack: (1) handcrafted Arabic-specific stylometric/
 
 ```bash
 # Clone the repository
-git clone <anonymized-repository-url>
-cd AraGenAbs-Detect
+git clone <>
+cd 
 
 # Install dependencies
 pip install -r requirements.txt
@@ -76,21 +67,17 @@ python main.py
 1. **Clone the Repository**
    ```bash
    git clone <anonymized-repository-url>
-   cd AraGenAbs-Detect
+   cd 
    ```
 
-2. **Create a Virtual Environment (Recommended)**
-   ```bash
-   python -m venv env
-   source env/bin/activate  # On Windows: env\Scripts\activate
-   ```
 
-3. **Install Required Packages**
+
+2. **Install Required Packages**
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Verify Installation**
+3. **Verify Installation**
    ```bash
    python -c "import torch; print(f'PyTorch version: {torch.__version__}')"
    ```
@@ -115,8 +102,8 @@ AraGenAbs-Detect/
 │   ├── transformer_dataset.py        # PyTorch Dataset + metrics
 │   ├── transformer_training.py       # AraBERT / AraT5 fine-tuning
 │   ├── explainability_transformer.py # Token/phrase occlusion importance
-│   ├── surrogate_model.py            # Interpretable surrogate + SHAP
-│   └── model_comparison.py           # Comparison & error analysis
+│   └── surrogate_model.py            # Interpretable surrogate + SHAP
+│
 │
 ├── outputs/                          # Generated at runtime (metrics, plots, CSVs)
 ├── main.py                           # End-to-end pipeline entry point
@@ -160,7 +147,6 @@ Two Arabic-capable transformer encoders fine-tuned end-to-end:
 
 ### Stage 3: Explainability Layer
 - **Classical models** → LIME (per-sample, aggregated globally), SHAP (Tree/Kernel/Linear explainers), TF-IDF logistic-regression word importances
-- **AraBERT** → occlusion-based global token importance, occlusion-based global phrase (bigram/trigram) importance
 - **Surrogate model** → a Decision Tree trained on handcrafted features to mimic AraBERT's predictions, evaluated for fidelity and explained via SHAP and exported rule text
 
 ---
@@ -243,7 +229,7 @@ pipe, y_pred, y_prob = fit_best_classical_model(
 CLASSICAL_MODELS = ['LogisticRegression', 'SVM', 'DecisionTree']
 TRANSFORMER_MODELS = {
     'AraBERT': 'aubmindlab/bert-base-arabertv02',
-    'AraT5':   'SLPL/arayuz-base'
+    'AraT5':   'UBC-NLP/AraT5-base'
 }
 ```
 
@@ -256,7 +242,6 @@ TRANSFORMER_MODELS = {
 - **ROC-AUC**
 - **Confusion Matrix** (classical, AraBERT, AraT5, and surrogate)
 - **Explainability fidelity** (how closely the surrogate tree matches AraBERT's predictions)
-- **Model agreement analysis** (AraBERT vs. surrogate agreement rate, joint/individual error counts)
 
 All metrics, plots, and per-sample timing logs are saved as CSV/PNG files in `outputs/`.
 
@@ -297,10 +282,10 @@ If you use this framework in your research, please cite our paper:
 
 ```bibtex
 @article{,
-  title={Interpretable Detection of AI-Generated Arabic Academic Abstracts},
+  title={Generation Strategy-Aware Explainable Detection of AI-Generated Arabic Abstracts},
   author={},
   journal={Under Review},
-  year={2025}
+  year={2026}
 }
 ```
 
