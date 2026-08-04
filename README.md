@@ -128,8 +128,8 @@ The dataset identifier is configured in `src/config.py` (`DATASET_NAME`) and is 
 
 ## 🏗️ Framework Architecture
 
-### Stage 1: Handcrafted Feature Models
-Classical classifiers trained on Arabic stylometric and readability features, selected via 5-fold stratified cross-validation:
+### Stage 1: Classical ML Models
+Classical classifiers trained on Arabic stylometric and readability features:
 
 | Model | Type | Notes |
 |-------|------|-------|
@@ -138,7 +138,7 @@ Classical classifiers trained on Arabic stylometric and readability features, se
 | **Decision Tree** | Non-linear | Max depth 8, directly interpretable |
 
 ### Stage 2: Transformer Classifiers
-Two Arabic-capable transformer encoders fine-tuned end-to-end:
+Two Arabic-capable transformer encoders fine-tuned:
 
 | Model | Architecture | Language Support |
 |-------|--------------|-------------------|
