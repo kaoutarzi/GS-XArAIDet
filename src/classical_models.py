@@ -1,6 +1,5 @@
 """
-Classical ML models (Logistic Regression, SVM, Decision Tree): training,
-cross-validation and evaluation on handcrafted features.
+Classical ML models (Logistic Regression, SVM, Decision Tree)
 """
 
 import os
