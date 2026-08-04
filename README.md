@@ -151,44 +151,8 @@ Two Arabic-capable transformer encoders fine-tuned:
 
 ---
 
-## 🔄 Pipeline Overview
 
-### Step 1: Load & Split
-```
-load_polishing_dataset_with_pairs() → paired human/AI abstracts
-split_dataset_by_pairs(df) → pair-aware, balanced train/val/test splits
-```
 
-### Step 2: Handcrafted Features
-```
-build_feature_matrix(df) → 40+ stylometric & readability features
-```
-
-### Step 3: Classical Models
-```
-evaluate_classical_models_cv(X_train, y_train) → 5-fold CV comparison
-fit_best_classical_model(...) → best model fit on full training set
-```
-
-### Step 4: Transformer Fine-Tuning
-```
-train_and_eval_arabert(train_df, val_df, test_df)
-train_and_eval_aarat5(train_df, val_df, test_df)
-```
-
-### Step 5: Global Explainability
-```
-global_lime_classical(...) / global_shap_classical(...) / important_words_global(...)
-global_token_importance_arabert(...) / extract_global_phrases_arabert(...)
-```
-
-### Step 6: Surrogate & Comparison
-```
-surrogate_model_for_arabert(...) → interpretable decision tree
-compare_models_and_error_analysis(...) → agreement stats & misclassified examples
-```
-
----
 
 ## 💻 Usage
 
