@@ -12,7 +12,7 @@
 This repository contains the implementation of a comprehensive framework for detecting AI-generated Arabic abstracts using both classical machine learning and transformer-based models. The project systematically evaluates detection performance under different text generation strategies, including Polishing, Title-Only, and Title+Content, across multiple large language models (GPT-4, Jais, and Llama).
 
 The repository includes data preprocessing, stylometric feature extraction, model training, evaluation, and explainability analyses using SHAP and LIME. It enables reproducible experiments and provides scripts for training, evaluation, and visualization, facilitating further research on AI-generated text detection in Arabic.
-<p align="center"> <img src="assets/pipline" alt="Project Pipeline" width="900"> </p>
+<p align="center"> <img src="pipline.jpeg" alt="Project Pipeline" width="900"> </p>
 
 ---
 
